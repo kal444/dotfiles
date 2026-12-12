@@ -54,6 +54,7 @@ cask 'aerial'
 cask 'anki'
 cask 'blender'
 cask 'calibre'
+cask 'cmux'
 cask 'firefox'
 cask 'ghostty'
 cask 'google-chrome'
@@ -75,18 +76,19 @@ cask 'chatgpt'
 cask 'claude'
 cask 'google-gemini'
 cask 'lm-studio'
-cask 'microsoft-365-copilot'
+cask 'microsoft-copilot'
 cask 'ollama-app'
 
 cask 'airbuddy'
-cask 'app-tamer'
-cask 'bartender'
-cask 'busycal'
-cask 'cleanshot'
+# cask 'app-tamer' # commented out since it's not useful to me right now
+# cask 'bartender' # commented out since it's not useful to me right now
+# cask 'busycal' # commented out since it's not useful to me right now
+# cask 'cleanshot' # commented out since it's not useful to me right now
 cask 'daisydisk'
 cask 'keyboard-maestro'
 # cask 'keycue' # commented out to keep keycue at 10.2. /opt/homebrew/Caskroom/keycue has been removed
-cask 'swish'
-cask 'textsniper'
-cask 'unclutter'
+# cask 'swish' # commented out since it's not useful to me right now
+# cask 'textsniper' # commented out since it's not useful to me right now
+# cask 'unclutter' # commented out since it's not useful to me right now
+cask 'protonvpn'
 
