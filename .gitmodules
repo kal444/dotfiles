@@ -1,12 +1,6 @@
 [submodule "z"]
 	path = thirdparty/z
 	url = https://github.com/rupa/z.git
-[submodule "rbenv"]
-	path = thirdparty/rbenv
-	url = https://github.com/rbenv/rbenv.git
-[submodule "ruby-build"]
-	path = link/rbenv/plugins/ruby-build
-	url = https://github.com/rbenv/ruby-build.git
 [submodule "vundle"]
 	path = link/vim/bundle/Vundle.vim
 	url = https://github.com/VundleVim/Vundle.vim.git
@@ -16,24 +10,9 @@
 [submodule "zsh-completions"]
 	path = thirdparty/zsh-completions
 	url = https://github.com/zsh-users/zsh-completions.git
-[submodule "pyenv"]
-	path = thirdparty/pyenv
-	url = https://github.com/yyuu/pyenv.git
-[submodule "pyenv-virtualenv"]
-	path = link/pyenv/plugins/pyenv-virtualenv
-	url = https://github.com/yyuu/pyenv-virtualenv.git
 [submodule "LS_COLORS"]
 	path = thirdparty/LS_COLORS
 	url = https://github.com/trapd00r/LS_COLORS.git
 [submodule "zsh-autosuggestions"]
 	path = thirdparty/zsh-autosuggestions
 	url = https://github.com/zsh-users/zsh-autosuggestions.git
-[submodule "thirdparty/goenv"]
-	path = thirdparty/goenv
-	url = https://github.com/syndbg/goenv.git
-[submodule "thirdparty/nodenv"]
-	path = thirdparty/nodenv
-	url = https://github.com/nodenv/nodenv.git
-[submodule "link/nodenv/plugins/node-build"]
-	path = link/nodenv/plugins/node-build
-	url = https://github.com/nodenv/node-build.git
