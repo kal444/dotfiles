@@ -40,6 +40,7 @@ brew 'wget'
 brew 'xmlstarlet'
 brew 'xmlto'
 brew 'yq'
+brew 'zoxide'
 brew 'zsh'
 
 brew 'bat'
