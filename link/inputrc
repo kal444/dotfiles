@@ -49,3 +49,9 @@ set skip-completed-text on
 set input-meta on
 set output-meta on
 set convert-meta off
+
+# Show (ins) or (cmd) at the start of the prompt's last line in vi mode.
+# Needs readline 7+ (bash 4.4+); older versions ignore it.
+$if Bash
+set show-mode-in-prompt on
+$endif
