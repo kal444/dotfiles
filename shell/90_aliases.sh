@@ -50,10 +50,8 @@ has_command podman-compose && alias docker-compose='podman-compose'
 alias d='docker'
 alias db='docker build .'
 alias dcomp='docker-compose'
-alias denv='eval $(docker-machine env)'
 alias drun='docker run -i -t --rm'
 alias drmut='docker rmi $(docker images -q -f dangling=true)'
-alias dm='docker-machine'
 
 # IP addresses
 alias ip='dig +short myip.opendns.com @resolver1.opendns.com'
