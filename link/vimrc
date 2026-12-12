@@ -148,14 +148,9 @@ set ignorecase " do ignore case in search patterns. This works well with smartca
 set smartcase " ignore case when the pattern contains lowercase letters only
 set infercase " Completion recognizes capitalization
 if executable('rg')
-  " Use rg over grep first
-  set grepprg=rg\ --color=never
-elseif executable('ag')
-  " Use ag over grep
-  set grepprg=ag\ --nogroup\ --nocolor
-elseif executable('ack')
-  " Use ack over grep
-  set grepprg=ack\ --nogroup\ --nocolor
+  " Use rg over grep, with file:line:col output that :grep can parse
+  set grepprg=rg\ --vimgrep
+  set grepformat=%f:%l:%c:%m
 endif
 
 " Enable basic mouse behavior such as resizing buffers.
@@ -255,15 +250,10 @@ map <C-v> <Plug>(expand_region_shrink)
 " ack config {
 cnoreabbrev ack Ack
 if executable('rg')
-  " Use ripgrep first
+  " ack.vim is only the front end; ripgrep does the searching
   let g:ackprg = 'rg --vimgrep'
   cnoreabbrev rg Ack
   cnoreabbrev Rg Ack
-elseif executable('ag')
-  " Use Ag over ack
-  let g:ackprg = 'ag --vimgrep'
-  cnoreabbrev ag Ack
-  cnoreabbrev Ag Ack
 endif
 " }
 
@@ -271,12 +261,8 @@ endif
 let g:ctrlp_match_window = 'order:ttb,max:15' " change CtrlP search result order and size
 
 if executable('rg')
-  " Use ripgrep first
+  " Use ripgrep to list files. Respects .gitignore, but shows hidden files
   let g:ctrlp_user_command = 'rg %s --files --color=never --glob "!.git/" --glob "!.hg/" --glob "!.svn/" --hidden'
-  let g:ctrlp_use_caching = 0
-elseif executable('ag')
-  " Use ag in CtrlP. Respects .gitignore, but show hidden files
-  let g:ctrlp_user_command = 'ag %s -l -g "" --nocolor --ignore ".git/" --ignore ".hg/" --ignore ".svn/" --hidden'
   let g:ctrlp_use_caching = 0
 endif
 

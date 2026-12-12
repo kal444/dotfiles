@@ -18,7 +18,7 @@ Plugin 'terryma/vim-expand-region' " selection expansion
 Plugin 'wellle/targets.vim' " better text objects for pairs, quotes, separators
 
 " movement, search and replace
-Plugin 'mileszs/ack.vim' " ack searcher in case ag isn't available
+Plugin 'mileszs/ack.vim' " :Ack search front end, backed by ripgrep (g:ackprg)
 Plugin 'ctrlpvim/ctrlp.vim' " fuzzy path finder
 Plugin 'easymotion/vim-easymotion' " quick movements
 Plugin 'qpkorr/vim-bufkill' " BUN / BD / BW to unload/kill/wipe buffer without closing window/split
