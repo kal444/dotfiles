@@ -1,4 +1,12 @@
 # .bashrc
+
+# nothing to do for non-interactive shells (ssh host cmd, scp, rsync)
+[[ $- == *i* ]] || return
+
+# set here too, since non-login shells don't read .bash_profile
+: ${DOTFILES:=$HOME/.dotfiles}
+export DOTFILES
+
 function source_files() {
   local file
 
@@ -20,3 +28,14 @@ source_files
 if [[ -f ~/.bashrc.local ]]; then
   source ~/.bashrc.local
 fi
+
+# tools above prepend to PATH; drop duplicate and empty entries, keeping the first occurrence
+function __dedupe_path() {
+  local IFS=: entry new=
+  for entry in $PATH; do
+    [[ -n $entry && ":$new:" != *":$entry:"* ]] && new=${new:+$new:}$entry
+  done
+  PATH=$new
+}
+__dedupe_path
+unset -f __dedupe_path

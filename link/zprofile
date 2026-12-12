@@ -1,9 +1,15 @@
 # This file is used by all zsh login shells
 #
 
-PATH=/sbin:/bin
-PATH=/usr/sbin:/usr/bin:$PATH
-PATH=/usr/local/sbin:/usr/local/bin:$PATH
-PATH=$HOME/.local/bin:$PATH
-PATH=$DOTFILES/sbin:$DOTFILES/bin:$PATH
+# put our directories first, but keep what the system set up (path_helper, /etc/paths.d)
+# -U keeps only the first occurrence of each entry
+typeset -U path
+path=(
+  $DOTFILES/sbin $DOTFILES/bin
+  $HOME/.local/bin
+  /usr/local/sbin /usr/local/bin
+  /usr/sbin /usr/bin
+  /sbin /bin
+  $path
+)
 export PATH

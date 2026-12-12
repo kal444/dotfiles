@@ -21,3 +21,6 @@ source_files
 if [[ -f ~/.zshrc.local ]]; then
   source ~/.zshrc.local
 fi
+
+# tools above prepend to PATH; drop duplicates, keeping the first occurrence
+typeset -U path

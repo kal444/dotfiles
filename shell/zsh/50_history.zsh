@@ -1,7 +1,7 @@
 # history variables
 HISTFILE=${ZDOTDIR:-${HOME}}/.zsh_history
-HISTSIZE=5000
-SAVEHIST=10000
+HISTSIZE=100000
+SAVEHIST=100000
 
 # history options
 setopt extended_history # adds more timing info to history file

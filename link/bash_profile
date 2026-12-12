@@ -2,11 +2,9 @@
 
 export DOTFILES=$HOME/.dotfiles
 
-PATH=/sbin:/bin
-PATH=/usr/sbin:/usr/bin:$PATH
-PATH=/usr/local/sbin:/usr/local/bin:$PATH
-PATH=$HOME/.local/bin:$PATH
-PATH=$DOTFILES/sbin:$DOTFILES/bin:$PATH
+# put our directories first, but keep what the system set up (path_helper, /etc/paths.d)
+# duplicates are removed at the end of .bashrc
+PATH="$DOTFILES/sbin:$DOTFILES/bin:$HOME/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:$PATH}"
 export PATH
 
 # load interactive config
