@@ -95,3 +95,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 alias cls="clear"
+
+# upgrade Homebrew packages, the llm and datasette tools from uv, and global npm
+# packages, then list the npm ones
+alias upall='brew upgrade && uv tool upgrade llm datasette && npm upgrade -g && npm ls -g'
