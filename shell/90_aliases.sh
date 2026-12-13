@@ -83,13 +83,6 @@ alias path='echo $PATH | tr ":" "\n"'
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
 
-  if [[ -x /Applications/MacVim.app/Contents/MacOS/Vim ]]; then
-    alias vim=/Applications/MacVim.app/Contents/MacOS/Vim
-    alias view='/Applications/MacVim.app/Contents/MacOS/Vim -R'
-    alias vimdiff='/Applications/MacVim.app/Contents/MacOS/Vim -d'
-    alias gvim=mvim
-  fi
-
   # macOS has no `md5sum`, so use `md5` as a fallback
   has_command md5sum || alias md5sum="md5"
 
