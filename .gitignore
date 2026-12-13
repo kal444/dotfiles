@@ -1,6 +1,5 @@
 Brewfile.lock.json
 *.swp
-.vagrant/
 backups/
 link/vim/vimrc.local
 link/vim/vimrc.bundles.local
