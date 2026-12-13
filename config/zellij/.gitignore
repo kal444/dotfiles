@@ -1,0 +1,2 @@
+# zellij keeps a copy of the old file when its configuration screen saves
+*.bak*

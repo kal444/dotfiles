@@ -1,0 +1,6 @@
+# Global mise settings (~/.config/mise/config.toml). Per-project versions go in
+# each project's mise.toml or its usual version file.
+[settings]
+# also read the version files other tools use: .nvmrc / .node-version,
+# .ruby-version and .go-version. Python is left to uv.
+idiomatic_version_file_enable_tools = ["node", "ruby", "go"]

@@ -78,6 +78,13 @@ the first time it starts. To update them later, run `:PlugUpdate` in Vim, or:
 On Windows, run `bin\dot-init-vim-plugins.cmd`. The plugin list is in
 `link/vim/vimrc.bundles`.
 
+### ~/.config
+
+Each folder in `config/` is linked to `~/.config/<name>` by bootstrap (as a
+junction on Windows): bat, Ghostty, mise, Neovim, WezTerm and Zellij. On
+Windows, bat reads `%APPDATA%\bat\config` and Neovim `%LOCALAPPDATA%\nvim`;
+bootstrap links Neovim there too.
+
 ### Neovim
 
 Neovim has its own config in `config/nvim`, linked to `~/.config/nvim` (on

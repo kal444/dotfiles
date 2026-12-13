@@ -31,9 +31,18 @@ function copy_one() {
   fi
 }
 
+# true when $1 is already a symlink to $2, so re-running bootstrap leaves it alone
+function already_linked() {
+  [[ -L "$1" && "$(readlink "$1")" == "$2" ]]
+}
+
 function link_one() {
   local file="$1"; shift
   local dest="$HOME/.$(basename $file)"
+  if already_linked "$dest" "$file"; then
+    l_info "$dest already links to $file"
+    return
+  fi
   backupIfNeeded "$dest"
   l_good "Linking $file to $dest"
   ln -s "$file" "$dest"
@@ -44,6 +53,10 @@ function config_one() {
   local op="$1" file="$2"
   local dest="$HOME/.config/$(basename "$file")"
   mkdir -p "$HOME/.config"
+  if [[ "$op" = "link" ]] && already_linked "$dest" "$file"; then
+    l_info "$dest already links to $file"
+    return
+  fi
   backupIfNeeded "$dest"
   if [[ "$op" = "copy" ]]; then
     l_good "Copying $file to $dest"

@@ -1,0 +1,3 @@
+# bat reads this from ~/.config/bat/config (see `bat --config-file`).
+# Each line is a command-line option.
+--theme="Dracula"

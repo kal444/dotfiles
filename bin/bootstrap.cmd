@@ -26,7 +26,12 @@ forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==TRUE  (mklink /j %HOME%\.@fi
 REM hard link for dot files - this avoids the need for symlink rights
 forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==FALSE (mklink /h %HOME%\.@file @path)"
 
-REM Neovim on Windows reads %LOCALAPPDATA%\nvim; a junction needs no symlink rights
+REM config\<name> goes to %HOME%\.config\<name> (wezterm, mise and others read it there), as junctions
+IF NOT EXIST "%HOME%\.config" mkdir "%HOME%\.config"
+forfiles /p "%DOTFILES%\config" /c "cmd /c IF @isdir==TRUE (IF EXIST %HOME%\.config\@file move %HOME%\.config\@file %backupdir%)"
+forfiles /p "%DOTFILES%\config" /c "cmd /c IF @isdir==TRUE (mklink /j %HOME%\.config\@file @path)"
+
+REM Neovim on Windows reads %LOCALAPPDATA%\nvim instead; a junction needs no symlink rights
 IF EXIST "%LOCALAPPDATA%\nvim" move "%LOCALAPPDATA%\nvim" "%backupdir%\nvim"
 mklink /j "%LOCALAPPDATA%\nvim" "%DOTFILES%\config\nvim"
 
