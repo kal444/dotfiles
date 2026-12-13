@@ -52,11 +52,6 @@ alias drmut='docker rmi $(docker images -q -f dangling=true)'
 # public IP address
 alias myip='dig +short myip.opendns.com @resolver1.opendns.com'
 
-# One of @janmoesen’s ProTip™s
-for method in GET HEAD POST PUT DELETE TRACE OPTIONS; do
-  alias "$method"="lwp-request -m '$method'"
-done
-
 # URL-encode strings
 alias urlencode='python3 -c "import sys; import urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]));"'
 
