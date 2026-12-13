@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Mount a home server's SMB shares under ~/mnt/<server>. macOS only.
+# usage: mount-shares <server>     e.g. mount-shares berunda
+server=${1:?usage: mount-shares <server>}
+
+ping -q -c1 "$server" >/dev/null 2>&1 || { echo "$server is not reachable" >&2; exit 1; }
+
+# share on the server : folder under ~/mnt/<server>
+for pair in media:media public:public attic:attic "home:$USER"; do
+  share=${pair%%:*}
+  dir="$HOME/mnt/$server/${pair#*:}"
+  mkdir -p "$dir"
+  # mount only when it's not mounted
+  mount | grep -q " on $dir " || mount -v -t smbfs -o -f=644,-d=755 "smb://$server/$share" "$dir"
+done

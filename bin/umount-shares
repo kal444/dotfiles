@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Unmount the shares that mount-shares mounted under ~/mnt/<server>. macOS only.
+# usage: umount-shares <server>    e.g. umount-shares berunda
+server=${1:?usage: umount-shares <server>}
+
+# unmounting from a server that is down can hang, so skip it
+ping -q -c1 "$server" >/dev/null 2>&1 || { echo "$server is not reachable" >&2; exit 1; }
+
+for dir in media public attic "$USER"; do
+  dir="$HOME/mnt/$server/$dir"
+  # unmount only when it's mounted
+  mount | grep -q " on $dir " && umount "$dir"
+done
+exit 0
