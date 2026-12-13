@@ -4,15 +4,14 @@
 
 theme = Dracula
 
-# font: Ghostty bundles JetBrains Mono and Nerd Font symbols, so none is set here
+# font: Ghostty bundles JetBrains Mono and Nerd Font symbols, so none is set
+# here. 13 is the macOS default; set so Linux (default 12) matches
 font-size = 13
 
-# copy selected text to the system clipboard right away
+# copy selected text to the system clipboard right away. (Programs such as
+# tmux, zellij or vim over ssh may also set the clipboard with OSC 52, and
+# reading it asks first; both are Ghostty's defaults.)
 copy-on-select = clipboard
-# programs (tmux, zellij, vim over ssh) may set the clipboard with OSC 52;
-# reading it still asks first
-clipboard-write = allow
-clipboard-read = ask
 
 # left Option acts as Alt, for the Alt shortcuts in tmux, zellij and the shell;
 # right Option still types special characters
@@ -23,7 +22,6 @@ window-padding-y = 4
 window-padding-balance = true
 window-save-state = always
 mouse-hide-while-typing = true
-cursor-style = block
 cursor-style-blink = false
 # orange block cursor: Dracula's orange, with the background color for the text under it
 cursor-color = #ffb86c
