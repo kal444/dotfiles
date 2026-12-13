@@ -9,7 +9,7 @@ if [[ "$DISABLE_GIT_PROMPT" != "1" ]]; then
     /usr/share/git/completion/git-prompt.sh \
     /usr/share/git-core/contrib/completion/git-prompt.sh \
     /usr/lib/git-core/git-sh-prompt \
-    $DOTFILES/thirdparty/git-prompt/git-prompt.sh
+    $DOTFILES/thirdparty/git-prompt.sh
   do
     if [[ -r $__git_prompt ]]; then
       GIT_PS1_SHOWUNTRACKEDFILES=yes

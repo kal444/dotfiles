@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Refresh the vendored files in this directory from upstream.
+# git-completion.bash and git-prompt.sh are fallbacks, used only when the
+# installed git doesn't ship its own copy.
+set -e
+cd "$(dirname "$0")"
+curl -fsSLO https://raw.githubusercontent.com/git/git/master/contrib/completion/git-completion.bash
+curl -fsSLO https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh
+curl -fsSLO https://raw.githubusercontent.com/trapd00r/LS_COLORS/master/LS_COLORS

@@ -10,10 +10,10 @@ export LESSEDIT="$EDITOR ?lm+%lm -- %f"
 
 if ls --version >/dev/null 2>&1; then
   # echo "has GNU ls"
-  eval $(dircolors -b $DOTFILES/thirdparty/LS_COLORS/LS_COLORS)
+  eval $(dircolors -b $DOTFILES/thirdparty/LS_COLORS)
 elif has_command gls; then
   # echo "has GNU ls as gls"
-  eval $(gdircolors -b $DOTFILES/thirdparty/LS_COLORS/LS_COLORS)
+  eval $(gdircolors -b $DOTFILES/thirdparty/LS_COLORS)
 else
   # echo "probably has BSD ls"
   export CLICOLOR=1 # for BSD ls color output

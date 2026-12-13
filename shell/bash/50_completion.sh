@@ -20,7 +20,7 @@ for __git_comp in \
   /Applications/Xcode.app/Contents/Developer/usr/share/git-core/git-completion.bash \
   /mingw64/share/git/completion/git-completion.bash \
   /usr/share/bash-completion/completions/git \
-  $DOTFILES/thirdparty/git-completion/git-completion.bash
+  $DOTFILES/thirdparty/git-completion.bash
 do
   if [ -r "$__git_comp" ]; then
     source "$__git_comp"
