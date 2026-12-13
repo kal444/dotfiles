@@ -82,7 +82,7 @@ On Windows, run `bin\dot-init-vim-plugins.cmd`. The plugin list is in
 ### ~/.config
 
 Each folder in `config/` is linked to `~/.config/<name>` by bootstrap (as a
-junction on Windows): bat, git, Ghostty, i3, mintty (Git Bash's terminal), mise,
+junction on Windows): bat, git, Ghostty, htop, i3, mintty (Git Bash's terminal), mise,
 Neovim, tmux, WezTerm and Zellij. Bootstrap also moves aside the `~/.gitconfig`,
 `~/.tmux.conf` and other links earlier versions put in the home folder. On
 Windows, bat reads `%APPDATA%\bat\config` and Neovim `%LOCALAPPDATA%\nvim`;
