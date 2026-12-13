@@ -26,6 +26,9 @@ forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==TRUE  (mklink /j %HOME%\.@fi
 REM hard link for dot files - this avoids the need for symlink rights
 forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==FALSE (mklink /h %HOME%\.@file @path)"
 
+REM files earlier versions linked into %HOME%; their configs are in .config now
+for %%f in (gitconfig gitignore minttyrc tmux.conf tmux.conf.macosx toprc) do IF EXIST "%HOME%\.%%f" move "%HOME%\.%%f" "%backupdir%"
+
 REM config\<name> goes to %HOME%\.config\<name> (wezterm, mise and others read it there), as junctions
 IF NOT EXIST "%HOME%\.config" mkdir "%HOME%\.config"
 forfiles /p "%DOTFILES%\config" /c "cmd /c IF @isdir==TRUE (IF EXIST %HOME%\.config\@file move %HOME%\.config\@file %backupdir%)"

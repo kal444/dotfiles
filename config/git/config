@@ -2,8 +2,7 @@
   defaultBranch = main
 
 [core]
-  # Use custom global `.gitignore`
-  excludesfile = ~/.gitignore
+  # the global ignore list is ~/.config/git/ignore, which git reads by default
 
   # Make `git rebase` safer on macOS
   # More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>

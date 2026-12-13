@@ -12,7 +12,7 @@ function l_info() { echo -e "  \033[1;34m➜\033[0m  $@"; }
 
 function backupIfNeeded() {
   local dest="$1"; shift
-  if [[ -e "$dest" ]]; then
+  if [[ -e "$dest" || -L "$dest" ]]; then # -L: also a link whose target is gone
     l_info "Need to backup $dest"
     [[ -d "$backup_dir" ]] || mkdir -p "$backup_dir"
     mv "$dest" "$backup_dir"
@@ -67,6 +67,16 @@ function config_one() {
   fi
 }
 
+# Files bootstrap used to put in $HOME. Their configs now live in ~/.config, but
+# git and tmux would still read these first, so move them out of the way.
+retired=(gitconfig gitignore i3 minttyrc tmux.conf tmux.conf.macosx toprc)
+function retire_old() {
+  local name
+  for name in "${retired[@]}"; do
+    backupIfNeeded "$HOME/.$name"
+  done
+}
+
 function copy_all() {
   local file
   for file in $DOTFILES/link/*; do
@@ -101,8 +111,10 @@ function install() {
   fi
 
   if [[ "$op" = "copy" ]]; then
+    retire_old
     copy_all
   elif [[ "$op" = "link" ]]; then
+    retire_old
     link_all
   else
     l_ln "no operation selected"
