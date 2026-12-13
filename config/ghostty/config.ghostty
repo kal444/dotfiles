@@ -1,2 +1,35 @@
+# Ghostty (https://ghostty.org). macOS and Linux.
+# `ghostty +show-config --default --docs` lists every option.
+# Reload with Cmd+Shift+, (macOS) or Ctrl+Shift+, (Linux).
+
 theme = Dracula
 
+# font: Ghostty bundles JetBrains Mono and Nerd Font symbols, so none is set here
+font-size = 13
+
+# copy selected text to the system clipboard right away
+copy-on-select = clipboard
+# programs (tmux, zellij, vim over ssh) may set the clipboard with OSC 52;
+# reading it still asks first
+clipboard-write = allow
+clipboard-read = ask
+
+# left Option acts as Alt, for the Alt shortcuts in tmux, zellij and the shell;
+# right Option still types special characters
+macos-option-as-alt = left
+
+window-padding-x = 6
+window-padding-y = 4
+window-padding-balance = true
+window-save-state = always
+mouse-hide-while-typing = true
+cursor-style = block
+cursor-style-blink = false
+# orange block cursor: Dracula's orange, with the background color for the text under it
+cursor-color = #ffb86c
+cursor-text = #282a36
+scrollback-limit-bytes = 100000000
+
+# over ssh: copy Ghostty's terminfo to the host on first connect, and fall back
+# to xterm-256color where that isn't possible
+shell-integration-features = ssh-env,ssh-terminfo
