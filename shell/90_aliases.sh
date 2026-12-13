@@ -33,7 +33,6 @@ alias grep='grep -E --color=auto'
 has_command less && alias more='less'
 has_command vim && alias vi='vim'
 
-alias ftp='ftp -i'
 alias irb='irb --readline -r irb/completion --prompt simple'
 
 # apt
@@ -57,9 +56,6 @@ alias myip='dig +short myip.opendns.com @resolver1.opendns.com'
 for method in GET HEAD POST PUT DELETE TRACE OPTIONS; do
   alias "$method"="lwp-request -m '$method'"
 done
-
-# View HTTP traffic
-alias sniff="sudo tcpdump -n -c 9999 -w - | wireshark -k -i -"
 
 # URL-encode strings
 alias urlencode='python3 -c "import sys; import urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]));"'
