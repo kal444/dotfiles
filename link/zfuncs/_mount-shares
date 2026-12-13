@@ -1,0 +1,7 @@
+#compdef mount-shares umount-shares
+
+# Complete the server name for bin/mount-shares and bin/umount-shares.
+# Set MOUNT_SHARES_HOSTS (space-separated) to change the list.
+local -a hosts
+hosts=(${=MOUNT_SHARES_HOSTS:-berunda sharabha})
+_arguments "1:server:(${hosts})"

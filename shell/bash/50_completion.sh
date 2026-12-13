@@ -28,3 +28,11 @@ do
   fi
 done
 unset __git_comp
+
+# Complete the server name for bin/mount-shares and bin/umount-shares.
+# Set MOUNT_SHARES_HOSTS (space-separated) to change the list.
+function _mount_shares() {
+  (( COMP_CWORD == 1 )) || return
+  COMPREPLY=($(compgen -W "${MOUNT_SHARES_HOSTS:-berunda sharabha}" -- "${COMP_WORDS[COMP_CWORD]}"))
+}
+complete -F _mount_shares mount-shares umount-shares
