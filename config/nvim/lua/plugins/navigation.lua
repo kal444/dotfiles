@@ -22,7 +22,6 @@ return {
     keys = {
       { '<C-p>', '<Cmd>FzfLua files<CR>', desc = 'find files' },
       { '<leader>t', '<Cmd>FzfLua files<CR>', desc = 'find files' },
-      { '<leader>T', '<Cmd>FzfLua files<CR>', desc = 'find files' },
       { '<leader>b', '<Cmd>FzfLua buffers<CR>', desc = 'find buffers' },
       { '<leader>a', '<Cmd>FzfLua grep_cword<CR>', desc = 'search for the word under the cursor' },
       { '<leader>fh', '<Cmd>FzfLua oldfiles<CR>', desc = 'recent files' },

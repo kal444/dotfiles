@@ -31,13 +31,12 @@ autocmd('BufReadPost', {
 -- rebalance windows when the terminal is resized
 autocmd('VimResized', { group = group, command = 'wincmd =' })
 
--- briefly highlight yanked text
-autocmd('TextYankPost', { group = group, callback = function() vim.hl.on_yank() end })
+-- briefly highlight yanked text (vim.hl.hl_op is Neovim 0.13+; on_yank before)
+autocmd('TextYankPost', { group = group, callback = function() (vim.hl.hl_op or vim.hl.on_yank)() end })
 
 -- no diagnostics in diff mode, as the vimrc turned ALE off there
-autocmd({ 'VimEnter', 'OptionSet' }, {
-  group = group,
-  callback = function()
-    if vim.o.diff then vim.diagnostic.enable(false) end
-  end,
-})
+local function no_diagnostics_in_diff()
+  if vim.o.diff then vim.diagnostic.enable(false) end
+end
+autocmd('VimEnter', { group = group, callback = no_diagnostics_in_diff })
+autocmd('OptionSet', { group = group, pattern = 'diff', callback = no_diagnostics_in_diff })

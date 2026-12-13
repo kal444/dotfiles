@@ -19,19 +19,16 @@ map('n', 'U', '<Cmd>redo<CR>', { desc = 'redo' })
 map('x', 'y', 'y`]', { desc = 'yank and move to the end of the selection' })
 map('x', '>', '>gv', { desc = 'indent and keep the selection' })
 map('x', '<', '<gv', { desc = 'unindent and keep the selection' })
-map('x', '<CR>', [[y<Cmd>let @/ = escape(@", '\/.*$^~[]')<CR><Cmd>set hlsearch<CR>]],
+map('x', '<CR>', [[y<Cmd>let @/ = '\V' .. escape(@", '\/')<CR><Cmd>set hlsearch<CR>]],
   { desc = 'highlight every match of the selection' })
 
 -- leader mappings, in alphabetical order
 local function strip_trailing_whitespace()
   local view = vim.fn.winsaveview()
-  local search = vim.fn.getreg('/')
-  vim.cmd([[keeppatterns %s/\s\+$//e]])
-  vim.fn.setreg('/', search)
+  vim.cmd([[keeppatterns %s/\s\+$//e]]) -- keeppatterns leaves the last search alone
   vim.fn.winrestview(view)
 end
 map('n', '<leader><space>', strip_trailing_whitespace, { desc = 'strip trailing whitespace' })
-map('n', '<leader>1', '<Cmd>set paste!<CR>', { desc = 'toggle paste mode' })
 map('n', '<leader>cd', '<Cmd>cd %:p:h<CR><Cmd>pwd<CR>', { desc = "cd to the buffer's folder" })
 map('x', '<leader>cel', [[:g/^\s*$/d<CR>]], { desc = 'delete empty lines in the selection' })
 map('n', '<leader>hl', '<Cmd>nohlsearch<CR>', { desc = 'clear search highlight' })

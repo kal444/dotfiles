@@ -1,18 +1,16 @@
--- Options, following link/vimrc. Neovim's defaults already cover several vimrc
--- settings (nocompatible, hidden, autoread, hlsearch, incsearch, mouse=a,
--- smarttab, wildmenu, history), so those aren't repeated here.
+-- Options, following link/vimrc. Neovim's defaults already cover many vimrc
+-- settings (autoindent, nobackup, writebackup, foldenable, hidden, autoread,
+-- hlsearch, incsearch, mouse=a, smarttab, wildmenu, history, the j in
+-- formatoptions), and it turns on true color and picks the background from
+-- the terminal by itself, so those aren't repeated here.
 local o = vim.opt
 
 -- files and buffers
 o.autowrite = true
-o.backup = false
-o.writebackup = true
 o.backupcopy = 'yes'           -- see :help crontab
-o.fileformats = { 'unix', 'dos', 'mac' }
 o.undofile = true              -- keep undo history between sessions (undotree uses it)
 
 -- tabs and spaces
-o.autoindent = true
 o.copyindent = true
 o.expandtab = true
 o.shiftwidth = 2
@@ -20,13 +18,10 @@ o.softtabstop = 2
 o.tabstop = 8
 
 -- folding
-o.foldenable = true
 o.foldmethod = 'indent'
 o.foldlevel = 10
 
 -- display
-o.background = 'dark'
-o.termguicolors = true
 o.conceallevel = 2
 o.cursorline = true
 o.list = true
@@ -38,14 +33,13 @@ o.sidescrolloff = 5
 o.shortmess:append('atI')
 o.showmode = false             -- lualine shows the mode
 o.title = true
-o.ttimeoutlen = 100
 o.signcolumn = 'yes'           -- room for git and diagnostic signs without the text jumping
 o.wildmode = { 'longest', 'list', 'full' }
 o.wildignore:append({ '*/tmp/*', '*/log/*', '*/target/*', '*/node_modules/*', '*.swp' })
 
 -- editing
 o.clipboard = 'unnamedplus'    -- system clipboard (pbcopy on macOS, wl-copy/xclip on Linux, clip.exe on Windows)
-o.formatoptions:append('2j')
+o.formatoptions:append('2')
 o.virtualedit = 'all'
 o.whichwrap:append('<,>,[,]')
 
