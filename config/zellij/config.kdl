@@ -4,6 +4,8 @@
 // and vim keys (Ctrl-P, Ctrl-N, Ctrl-H...) are never taken. As in tmux:
 //   - Ctrl-a is the prefix: press it, then one key (below)
 //   - Alt shortcuts work without the prefix
+// Selecting text with the mouse copies it to the system clipboard (zellij's
+// default, through OSC 52, so it works over ssh too).
 // Zellij reloads this file by itself when it changes.
 
 keybinds clear-defaults=true {
@@ -11,7 +13,7 @@ keybinds clear-defaults=true {
     locked {
         bind "Ctrl a" { SwitchToMode "tmux"; }
 
-        // Alt-1..9 go to that tab; Alt-, Alt-. previous/next; Alt-< Alt-> move the tab
+        // Alt-1..9 go to that tab, Alt-0 to tab 10; Alt-, Alt-. previous/next; Alt-< Alt-> move the tab
         bind "Alt 1" { GoToTab 1; }
         bind "Alt 2" { GoToTab 2; }
         bind "Alt 3" { GoToTab 3; }
@@ -21,6 +23,7 @@ keybinds clear-defaults=true {
         bind "Alt 7" { GoToTab 7; }
         bind "Alt 8" { GoToTab 8; }
         bind "Alt 9" { GoToTab 9; }
+        bind "Alt 0" { GoToTab 10; }
         bind "Alt ," { GoToPreviousTab; }
         bind "Alt ." { GoToNextTab; }
         bind "Alt <" { MoveTab "left"; }
@@ -128,15 +131,10 @@ keybinds clear-defaults=true {
         bind "Enter" { SwitchToMode "locked"; }
         bind "Esc" { UndoRenameTab; SwitchToMode "locked"; }
     }
-    renamepane {
-        bind "Enter" { SwitchToMode "locked"; }
-        bind "Esc" { UndoRenamePane; SwitchToMode "locked"; }
-    }
 }
 
 default_mode "locked"
 theme "dracula"
 default_layout "compact"      // one status line, like tmux
-copy_on_select true           // copying sets the system clipboard (OSC 52, works over ssh)
 show_startup_tips false
 show_release_notes false
