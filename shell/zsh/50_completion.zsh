@@ -5,7 +5,11 @@ setopt always_to_end # Move cursor to the end of a completed word.
 
 # add additional zsh completions
 [ -d /usr/share/zsh/vendor-completions ] && fpath=(/usr/share/zsh/vendor-completions $fpath)
-fpath=($DOTFILES/thirdparty/zsh-completions/src $fpath)
+# zsh-completions (brew install zsh-completions)
+for __dir in ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh-completions} /usr/share/zsh-completions; do
+  [[ -d $__dir ]] && { fpath=($__dir $fpath); break }
+done
+unset __dir
 
 # completion context string has a set of fields
 # They are in the order :completion:function:completer:command:argument:tag
