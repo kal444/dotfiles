@@ -3,7 +3,7 @@
 # listing directories first.
 # The output gets piped into `less`
 function tre() {
-  tree -C -I '.git|node_modules|bower_components' --dirsfirst "$@" | less;
+  tree -C -I '.git|node_modules' --dirsfirst "$@" | less;
 }
 
 # run a git command on all git repos under the current directory
@@ -26,7 +26,7 @@ function gitr() {
 
 # log something I did
 function did() {
-  done_file=~/Documents/done.md
+  local done_file=~/Documents/done.md message timestamp
   timestamp="$(date +'%Y-%m-%d %H:%M:%S %A Week %V')"
 
   if [ -n "$*" ]
@@ -48,6 +48,7 @@ function did() {
   sed -n -e '/^$/ q' -e 'p' "$done_file"
 }
 function lastweek() {
+  local last_week done_file
   # the ISO week of the date 7 days ago, so week 1 wraps to last year's final
   # week. BSD date (macOS) uses -v, GNU date (Linux, Git Bash) uses -d.
   last_week="Week $(date -v-7d +%V 2>/dev/null || date -d '7 days ago' +%V)"

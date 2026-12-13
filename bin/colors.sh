@@ -1,3 +1,5 @@
+#!/bin/sh
+# print a color gradient to check the terminal shows 24-bit (true) color
 awk 'BEGIN{
     s="/\\/\\/\\/\\/\\"; s=s s s s s s s s;
     for (colnum = 0; colnum<77; colnum++) {

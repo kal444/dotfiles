@@ -12,7 +12,7 @@ if [[ "$DISABLE_ZSH_AUTO_SUGGESTION" != 1 ]]; then
     if [[ -r $__plugin ]]; then
       source $__plugin
       ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-      ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=gray'
+      ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8' # zsh has no color named gray; 8 is bright black
       break
     fi
   done

@@ -2,7 +2,7 @@
 
 emulate -L zsh
 setopt extendedglob
-local cfg new tmp
+local cfg new
 
 if (( $# == 1 )) && [[ "x$1" == "x-h" ]]; then
     cat <<EOF
@@ -39,7 +39,5 @@ fi
 new=${new:A}
 [[ $new != $PWD ]] && cd $new
 [[ $cfg != $new ]] && tmux set-option "@ft-zsh-wd" $new
-[[ -n "$DISPLAY" ]] && tmp=on || tmp=off
-tmux "set-option" "set-titles" "$tmp"
 
 return 0

@@ -153,7 +153,7 @@
   ec = config --global -e
 
   # pull from remote, rebase local changes and remove obsolete remote tracking branches. update submodules too
-  up = !git pull --prune $@ && git submodule update --init --recursive
+  up = "!f() { git pull --prune \"$@\" && git submodule update --init --recursive; }; f"
 
   # start new work by switching to a branch
   cob = checkout -b
