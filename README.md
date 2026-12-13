@@ -11,8 +11,9 @@ Shell, git, vim and tmux settings for bash and zsh. Works on:
 
 ### macOS, Linux and WSL
 
-`link` symlinks each file in `link/` into your home folder as a dotfile, so a
-`git pull` updates them. `copy` copies them instead. Either way, files that are
+`link` symlinks each file in `link/` into your home folder as a dotfile, and
+each folder in `config/` into `~/.config`, so a `git pull` updates them. `copy`
+copies them instead. Either way, files that are
 already there are moved to `~/.dotfiles/backups/` first.
 
 ```sh

@@ -12,6 +12,13 @@ vim.g.maplocalleader = ','
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+-- no plugin here is written in Python, Node, Ruby or Perl; skipping those hosts
+-- saves startup time and quiets :checkhealth
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_perl_provider = 0
+
 require('config.options')
 require('config.keymaps')
 require('config.autocmds')

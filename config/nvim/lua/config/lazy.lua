@@ -16,5 +16,6 @@ require('lazy').setup({
   spec = { { import = 'plugins' } },
   install = { colorscheme = { 'dracula', 'habamax' } },
   checker = { enabled = false },        -- no background update checks
+  rocks = { enabled = false },          -- no plugin here needs luarocks
   change_detection = { notify = false },
 })
