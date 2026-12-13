@@ -26,7 +26,7 @@ cursor-style-blink = false
 # orange block cursor: Dracula's orange, with the background color for the text under it
 cursor-color = #ffb86c
 cursor-text = #282a36
-scrollback-limit-bytes = 100000000
+scrollback-limit = 100000000
 
 # over ssh: copy Ghostty's terminfo to the host on first connect, and fall back
 # to xterm-256color where that isn't possible
