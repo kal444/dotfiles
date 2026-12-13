@@ -100,31 +100,26 @@
 
 [alias]
   # show all aliases
-  alias = "!f() { git config -l | grep ^alias\\. | sort; }; f"
+  alias = config --get-regexp ^alias\\.
 
   # short status
   st = status -s -b
 
   # show short hash, graph and refnames of last 20 commits
-  lg = !"git log -n 20 --graph --decorate --pretty=format:'%C(yellow)%h %Cblue%>(12)%ad %Cgreen%<(8)%aN %Creset%s %Cred%d' --date=relative"
+  lg = log -n 20 --graph --pretty=dated-graph --date=relative
 
-  # Show the diff between the latest commit and the current state
-  df = !"git diff-index --quiet HEAD -- || clear; git diff --patch-with-stat"
+  # `git df` shows everything changed since the last commit, staged or not;
+  # `git df 3` everything changed since 3 commits ago
+  df = "!f() { git diff --patch --stat HEAD~${1:-0}; }; f"
+  dfn = df
 
-  # `git dfn $number` shows the diff between the state `$number` revisions ago and the current state
-  dfn = !"d() { git diff --patch-with-stat HEAD~$1; }; git diff-index --quiet HEAD -- || clear; d"
+  # Find branches / tags containing a commit
+  fb = branch -a --contains
+  ft = describe --always --contains
 
-  # Find branches containing commit
-  fb = "!f() { git branch -a --contains $1; }; f"
-
-  # Find tags containing commit
-  ft = "!f() { git describe --always --contains $1; }; f"
-
-  # Find commits by commit message
-  fm = "!f() { git log --pretty=format:'%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d' --decorate --date=short --grep=$1; }; f"
-
-  # Find commits by source code
-  fc = "!f() { git log --pretty=format:'%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d' --decorate --date=short -S$1; }; f"
+  # Find commits by commit message / by a string added or removed in the code
+  fm = log --date=short --pretty=dated --grep
+  fc = log --date=short --pretty=dated -S
 
   # Show verbose output about tags, branches or remotes
   tags = tag -l
@@ -136,11 +131,6 @@
   ignored = !git ls-files -v | grep "^[[:lower:]]"
   ignore = update-index --assume-unchanged
   unignore = update-index --no-assume-unchanged
-
-  # Remove branches that have already been merged into the current branch
-  # a.k.a. "delete merged" - like bclean
-  # http://stackoverflow.com/questions/6127328/how-can-i-delete-all-git-branches-which-have-been-merged
-  dm = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
 
   # below came from:
   # http://haacked.com/archive/2014/07/28/github-flow-aliases/
@@ -163,7 +153,7 @@
 
   save = !git add -A && git commit -m 'SAVEPOINT'
   wip = !git add -u && git commit -m "WIP"
-  undo = reset HEAD~1 --mixed
+  undo = reset HEAD~1
   amend = commit -a --amend
   wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard
 
@@ -171,19 +161,28 @@
   default-branch = "!f() { b=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null); b=${b#origin/}; if [ -z \"$b\" ]; then if git show-ref --quiet --verify refs/heads/main; then b=main; else b=master; fi; fi; echo \"$b\"; }; f"
   # delete branches merged into the default branch (or the one given)
   bclean = "!f() { b=${1-$(git default-branch)}; git branch --merged \"$b\" --format='%(refname:short)' | grep -vx \"$b\" | xargs -r git branch -d; }; f"
+  # delete branches merged into the current branch ("delete merged")
+  dm = "!git bclean \"$(git branch --show-current)\""
   # switch to the default branch (or the one given), update it, and clean up
   bdone = "!f() { b=${1-$(git default-branch)}; git checkout \"$b\" && git up && git bclean \"$b\"; }; f"
-  migrate = "!f(){ CURRENT=$(git symbolic-ref --short HEAD); git checkout -b $1 && git branch --force $CURRENT ${3-'$CURRENT@{u}'} && git rebase --onto ${2-$(git default-branch)} $CURRENT; }; f"
+  # git migrate <new-branch> [<onto>] [<reset-to>]: move commits made on the
+  # current branch by mistake to a new branch, rebased onto <onto> (default
+  # branch), and reset the current branch to <reset-to> (its upstream)
+  migrate = "!f() { cur=$(git symbolic-ref --short HEAD); upstream=\"$cur@{u}\"; git checkout -b \"$1\" && git branch --force \"$cur\" \"${3:-$upstream}\" && git rebase --onto \"${2:-$(git default-branch)}\" \"$cur\"; }; f"
 
   # https://gist.github.com/gnarf/5406589
   # git pr 4 - creates local branch pr/4 from the github upstream(if it exists) or origin remote and checks it out
   # git pr 4 someremote - creates local branch pr/4 from someremote remote and checks it out
   pr  = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} refs/pull/$1/head:pr/$1 && git checkout pr/$1; }; f"
   # git pr-clean - removes all pr/* branches from your local repo
-  pr-clean = "!git for-each-ref refs/heads/pr/* --format='%(refname)' | while read ref ; do branch=${ref#refs/heads/} ; git branch -D $branch ; done"
+  pr-clean = "!git for-each-ref --format='%(refname:short)' refs/heads/pr/ | xargs -r git branch -D"
   # git spr - Same as git pr command, but for bitbucket/stash remotes
-  # for bitbucket/stash remotes
   spr = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} refs/pull-requests/$1/from:pr/$1 && git checkout pr/$1; }; f"
+
+[pretty]
+  # log formats used by the aliases above
+  dated = format:%C(yellow)%h  %Cblue%ad  %Creset%s%Cgreen  [%cn] %Cred%d
+  dated-graph = format:%C(yellow)%h %Cblue%>(12)%ad %Cgreen%<(8)%aN %Creset%s %Cred%d
 
 [include]
   path = ~/.gitconfig.local
