@@ -48,7 +48,9 @@ function did() {
   sed -n -e '/^$/ q' -e 'p' "$done_file"
 }
 function lastweek() {
-  last_week=$(printf 'Week %02d' "$(( $(date +%V)-1 ))")
+  # the ISO week of the date 7 days ago, so week 1 wraps to last year's final
+  # week. BSD date (macOS) uses -v, GNU date (Linux, Git Bash) uses -d.
+  last_week="Week $(date -v-7d +%V 2>/dev/null || date -d '7 days ago' +%V)"
   done_file=~/Documents/done.md
 
   echo "$last_week Summary"

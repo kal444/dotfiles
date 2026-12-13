@@ -10,8 +10,10 @@
   trustctime = false
 
   # Prevent showing files whose names contain non-ASCII symbols as unversioned.
+  # macOS only; true undoes the filename decomposition macOS does, so names
+  # match on Linux and Windows.
   # http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
-  precomposeunicode = false
+  precomposeunicode = true
 
   # convert CRLF to LF on input
   autocrlf = input
