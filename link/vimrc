@@ -36,19 +36,22 @@ else
 endif
 " }
 
-" Configure Vundle {
-" This expects Vundle is already cloned into bundles directory
-filetype off
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-" Vundle bundles
+" Configure vim-plug {
+" plug.vim is in ~/.vim/autoload (from the repo); plugins install into
+" ~/.vim/plugged. Update with :PlugUpdate, or bin/dot-init-vim-plugins.
+call plug#begin('~/.vim/plugged')
 if filereadable(expand("~/.vim/vimrc.bundles"))
   source ~/.vim/vimrc.bundles
 endif
 if filereadable(expand("~/.vim/vimrc.bundles.local"))
   source ~/.vim/vimrc.bundles.local
 endif
-call vundle#end()
+call plug#end()
+
+" install any missing plugins on startup, e.g. on a new machine
+autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+      \| PlugInstall --sync | source $MYVIMRC
+      \| endif
 " }
 
 " Settings {
@@ -240,7 +243,8 @@ endif
 
 " expand region config {
 " Extend the expansion text objects
-call expand_region#custom_text_objects({
+" (silent!: the plugin isn't there on the first start, before PlugInstall)
+silent! call expand_region#custom_text_objects({
       \ 'a]'  :1,
       \ 'ab'  :1,
       \ 'aB'  :1,
@@ -252,14 +256,13 @@ map v <Plug>(expand_region_expand)
 map <C-v> <Plug>(expand_region_shrink)
 " }
 
-" ack config {
-cnoreabbrev ack Ack
-if executable('rg')
-  " ack.vim is only the front end; ripgrep does the searching
-  let g:ackprg = 'rg --vimgrep'
-  cnoreabbrev rg Ack
-  cnoreabbrev Rg Ack
-endif
+" project search {
+" :Rg / :Ack <pattern> search with 'grepprg' (ripgrep, set above) and open the
+" results in the quickfix window, as ack.vim used to
+command! -nargs=+ -complete=file Rg execute 'silent grep! <args>' | cwindow | redraw!
+command! -nargs=+ -complete=file Ack Rg <args>
+cnoreabbrev rg Rg
+cnoreabbrev ack Rg
 " }
 
 " ctrl-p config {
@@ -324,7 +327,7 @@ highlight link ALEErrorSign Title
 
 augroup VimDiff
   autocmd!
-  autocmd VimEnter,FilterWritePre * if &diff | ALEDisable | endif
+  autocmd VimEnter,FilterWritePre * if &diff && exists(':ALEDisable') | ALEDisable | endif
 augroup END
 " }
 
@@ -396,7 +399,7 @@ nnoremap <leader><space> :call whitespace#strip_trailing()<cr>
 " toggle paste mode
 nnoremap <leader>1 :set paste!<cr>
 " Search for the word under the cursor in the current directory
-nmap <leader>a :Ack! "\b<cword>\b" <CR>
+nnoremap <leader>a :Rg -w <cword><CR>
 " cd: Switch to the directory of the open buffer
 nnoremap <leader>cd :cd %:p:h<cr>:pwd<cr>
 " cel = clear empty lines - deletes all empty or whitespace only lines
@@ -460,7 +463,7 @@ endif
 
 filetype plugin indent on " enable file type detection.
 syntax on " turn on syntax highlighting
-colorscheme dracula
+silent! colorscheme dracula " silent!: not installed yet on the first start
 
 " set more extensions for markdown files
 autocmd BufNewFile,BufRead *.markdown,*.mkd,*.md set filetype=markdown
@@ -472,7 +475,7 @@ autocmd FileType markdown setlocal omnifunc=htmlcomplete#CompleteTags
 " enable omni completion.
 autocmd FileType * if &omnifunc == '' |
       \ setlocal omnifunc=syntaxcomplete#Complete | endif
-autocmd FileType * if &omnifunc != '' |
+autocmd FileType * if &omnifunc != '' && exists('*SuperTabChain') |
       \ call SuperTabChain(&omnifunc, "<c-p>") | endif
 
 " restore last edit position if we can

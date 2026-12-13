@@ -7,11 +7,10 @@ if not exist "%HOME%" set HOME=%USERPROFILE%
 set DOTFILES=%HOME%\.dotfiles
 
 IF NOT EXIST "%DOTFILES%" (
-  call git clone --recursive %DOTREPO% "%DOTFILES%"
+  call git clone %DOTREPO% "%DOTFILES%"
 ) ELSE (
   cd /d "%DOTFILES%"
   call git pull
-  call git submodule update --init --recursive --rebase --quiet
 )
 
 REM timestamp for the backup folder (wmic is gone from newer Windows 11)

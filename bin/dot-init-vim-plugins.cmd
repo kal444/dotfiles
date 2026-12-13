@@ -1,1 +1,1 @@
-call vim +PluginInstall! +PluginClean +qall
+call vim +PlugUpdate +PlugClean! +qall

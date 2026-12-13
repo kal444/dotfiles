@@ -1,2 +1,3 @@
 #!/usr/bin/env bash
-vim +PluginInstall! +PluginClean +qall
+# install missing plugins, update the rest, and remove unlisted ones
+vim +PlugUpdate +PlugClean! +qall

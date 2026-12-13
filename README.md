@@ -32,7 +32,7 @@ Running the same command again pulls the latest changes.
 From a Command Prompt, with git installed:
 
 ```bat
-git clone --recursive https://github.com/kal444/dotfiles.git %USERPROFILE%\.dotfiles
+git clone https://github.com/kal444/dotfiles.git %USERPROFILE%\.dotfiles
 %USERPROFILE%\.dotfiles\bin\bootstrap.cmd
 %USERPROFILE%\.dotfiles\bin\bootstrap-windows-extra.cmd
 ```
@@ -68,11 +68,15 @@ quietly when they aren't:
 
 ### Vim plugins
 
+Vim installs its plugins with [vim-plug](https://github.com/junegunn/vim-plug)
+the first time it starts. To update them later, run `:PlugUpdate` in Vim, or:
+
 ```sh
 ~/.dotfiles/bin/dot-init-vim-plugins
 ```
 
-On Windows, run `bin\dot-init-vim-plugins.cmd`.
+On Windows, run `bin\dot-init-vim-plugins.cmd`. The plugin list is in
+`link/vim/vimrc.bundles`.
 
 ### Local settings
 
