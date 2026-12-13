@@ -18,7 +18,16 @@ setopt inc_append_history # periodically add to history
 setopt no_share_history # do not imports commands from saved history file (e.g. another session?)
 
 # history keys
-bindkey '^[[A' up-line-or-search # up does search based on prefix
-bindkey '^[[B' down-line-or-search # down does search based on prefix
+# Up/down search history by everything typed so far, like bash's
+# history-search-backward in link/inputrc. Bound in both vi keymaps: a plain
+# bindkey here would go to the emacs keymap, since bindkey -v runs later.
+autoload -U up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+for __km in viins vicmd; do
+  bindkey -M $__km '^[[A' up-line-or-beginning-search
+  bindkey -M $__km '^[[B' down-line-or-beginning-search
+done
+unset __km
 # remove the ESC-/ binding as it interferes with vi search
 bindkey -r "^[/"

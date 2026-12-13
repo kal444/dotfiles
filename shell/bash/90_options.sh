@@ -15,5 +15,5 @@ if (( BASH_VERSINFO[0] >= 4 )); then
   shopt -s globstar # ** matches files and directories recursively
 fi
 
-# use vi style line editting
-set -o vi
+# vi mode is set in ~/.inputrc (set editing-mode vi), which also covers other
+# readline programs

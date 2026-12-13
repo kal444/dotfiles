@@ -2,6 +2,9 @@ set editing-mode vi
 
 # COMMAND MODE
 set keymap vi-command
+# Up/down arrows search history by what's typed so far, as in insert mode
+"\e[A": history-search-backward
+"\e[B": history-search-forward
 
 # keybinding below affects INSERT MODE
 set keymap vi-insert
