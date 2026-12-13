@@ -12,6 +12,19 @@ elif [ -r /etc/bash_completion ]; then
   source /etc/bash_completion;
 fi;
 
-if [ -e $DOTFILES/thirdparty/git-completion/git-completion.bash ]; then
-  source $DOTFILES/thirdparty/git-completion/git-completion.bash
-fi
+# Git completion. Prefer the copy that ships with the installed git, so it
+# matches the git version; fall back to the vendored one.
+for __git_comp in \
+  ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash} \
+  /Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash \
+  /Applications/Xcode.app/Contents/Developer/usr/share/git-core/git-completion.bash \
+  /mingw64/share/git/completion/git-completion.bash \
+  /usr/share/bash-completion/completions/git \
+  $DOTFILES/thirdparty/git-completion/git-completion.bash
+do
+  if [ -r "$__git_comp" ]; then
+    source "$__git_comp"
+    break
+  fi
+done
+unset __git_comp

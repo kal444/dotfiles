@@ -1,15 +1,6 @@
 [submodule "vundle"]
 	path = link/vim/bundle/Vundle.vim
 	url = https://github.com/VundleVim/Vundle.vim.git
-[submodule "zsh-syntax-highlighting"]
-	path = thirdparty/zsh-syntax-highlighting
-	url = https://github.com/zsh-users/zsh-syntax-highlighting.git
-[submodule "zsh-completions"]
-	path = thirdparty/zsh-completions
-	url = https://github.com/zsh-users/zsh-completions.git
 [submodule "LS_COLORS"]
 	path = thirdparty/LS_COLORS
 	url = https://github.com/trapd00r/LS_COLORS.git
-[submodule "zsh-autosuggestions"]
-	path = thirdparty/zsh-autosuggestions
-	url = https://github.com/zsh-users/zsh-autosuggestions.git
