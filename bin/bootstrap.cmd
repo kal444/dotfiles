@@ -14,8 +14,9 @@ IF NOT EXIST "%DOTFILES%" (
   call git submodule update --init --recursive --rebase --quiet
 )
 
-for /f "skip=1" %%d in ('wmic os get localdatetime') do if not defined curdatetime set curdatetime=%%d
-set backupdir=%DOTFILES%\backups\%curdatetime:~0,12%
+REM timestamp for the backup folder (wmic is gone from newer Windows 11)
+for /f %%d in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMddHHmm"') do set curdatetime=%%d
+set backupdir=%DOTFILES%\backups\%curdatetime%
 mkdir %backupdir%
 
 REM backup files/directories

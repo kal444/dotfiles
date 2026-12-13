@@ -1,11 +1,13 @@
-# zsh-autosuggestions and zsh-syntax-highlighting, installed with brew (or the
-# distro package on Linux). Skipped quietly when not installed.
+# zsh-autosuggestions and zsh-syntax-highlighting, installed with brew or the
+# distro package (Debian/Ubuntu/Fedora: /usr/share/<name>, Arch:
+# /usr/share/zsh/plugins/<name>). Skipped quietly when not installed.
 # zsh-syntax-highlighting has to be sourced last.
 
 if [[ "$DISABLE_ZSH_AUTO_SUGGESTION" != 1 ]]; then
   for __plugin in \
     ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh} \
-    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
   do
     if [[ -r $__plugin ]]; then
       source $__plugin
@@ -19,7 +21,8 @@ fi
 if [[ "$DISABLE_ZSH_SYNTAX_HIGHLIGHT" != 1 ]]; then
   for __plugin in \
     ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh} \
-    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   do
     if [[ -r $__plugin ]]; then
       source $__plugin
