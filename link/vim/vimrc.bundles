@@ -13,7 +13,6 @@ Plugin 'simnalamburt/vim-mundo' " treed view of undos
 
 " editting related
 Plugin 'godlygeek/tabular' " align text on =, :, etc.
-Plugin 'vim-scripts/matchit.zip' " configure % to match more than just single characters
 Plugin 'terryma/vim-expand-region' " selection expansion
 Plugin 'wellle/targets.vim' " better text objects for pairs, quotes, separators
 

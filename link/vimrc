@@ -193,8 +193,6 @@ let g:lightline = {
 
 " gitgutter config {
 let g:gitgutter_enabled = 1 " do enable git gutter
-let g:gitgutter_realtime = 0 " don't update in realtime
-let g:gitgutter_eager = 0 " don't update eagerly, wait for file save
 let g:gitgutter_map_keys = 0 " don't map keys automatically
 
 nmap [c <Plug>(GitGutterPrevHunk)
@@ -233,7 +231,8 @@ vnoremap <leader>l :Tabularize<space>/
 " }
 
 " matchit config {
-" Load matchit.vim, but only if the user hasn't installed a newer version.
+" Load the matchit that ships with vim (% jumps between if/else/endif, tags, etc),
+" unless a newer version is installed.
 if !exists('g:loaded_matchit') && findfile('plugin/matchit.vim', &rtp) ==# ''
   runtime! macros/matchit.vim
 endif
