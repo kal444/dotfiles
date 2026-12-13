@@ -3,8 +3,6 @@
 # brew bundle cleanup --force
 # install or upgrade using
 # brew bundle
-tap 'homebrew/core'
-tap 'homebrew/cask'
 
 brew 'bash'
 brew 'bash-completion@2'

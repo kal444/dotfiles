@@ -13,7 +13,6 @@ xcode-select --install || true
 
 # install Homebrew
 brew help >/dev/null 2>&1 || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew tap 'homebrew/bundle'
 # zsh's compinit refuses completion dirs under a group-writable share dir
 chmod go-w "$(brew --prefix)/share" || true
 
