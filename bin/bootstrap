@@ -39,10 +39,28 @@ function link_one() {
   ln -s "$file" "$dest"
 }
 
+# config/<name> goes to ~/.config/<name> (e.g. config/nvim -> ~/.config/nvim)
+function config_one() {
+  local op="$1" file="$2"
+  local dest="$HOME/.config/$(basename "$file")"
+  mkdir -p "$HOME/.config"
+  backupIfNeeded "$dest"
+  if [[ "$op" = "copy" ]]; then
+    l_good "Copying $file to $dest"
+    cp -r "$file" "$dest"
+  else
+    l_good "Linking $file to $dest"
+    ln -s "$file" "$dest"
+  fi
+}
+
 function copy_all() {
   local file
   for file in $DOTFILES/link/*; do
     copy_one "$file"
+  done
+  for file in $DOTFILES/config/*; do
+    config_one copy "$file"
   done
 }
 
@@ -50,6 +68,9 @@ function link_all() {
   local file
   for file in $DOTFILES/link/*; do
     link_one "$file"
+  done
+  for file in $DOTFILES/config/*; do
+    config_one link "$file"
   done
 }
 

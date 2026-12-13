@@ -26,5 +26,9 @@ forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==TRUE  (mklink /j %HOME%\.@fi
 REM hard link for dot files - this avoids the need for symlink rights
 forfiles /p "%DOTFILES%\link" /c "cmd /c IF @isdir==FALSE (mklink /h %HOME%\.@file @path)"
 
+REM Neovim on Windows reads %LOCALAPPDATA%\nvim; a junction needs no symlink rights
+IF EXIST "%LOCALAPPDATA%\nvim" move "%LOCALAPPDATA%\nvim" "%backupdir%\nvim"
+mklink /j "%LOCALAPPDATA%\nvim" "%DOTFILES%\config\nvim"
+
 echo All Done!
 echo Look in %DOTFILES%/templates directory to create local configuration overrides based on templates

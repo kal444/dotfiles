@@ -78,6 +78,17 @@ the first time it starts. To update them later, run `:PlugUpdate` in Vim, or:
 On Windows, run `bin\dot-init-vim-plugins.cmd`. The plugin list is in
 `link/vim/vimrc.bundles`.
 
+### Neovim
+
+Neovim has its own config in `config/nvim`, linked to `~/.config/nvim` (on
+Windows, `%LOCALAPPDATA%\nvim`). It keeps the same options and key mappings as
+the Vim setup, with Neovim plugins managed by
+[lazy.nvim](https://github.com/folke/lazy.nvim), which installs itself and the
+plugins the first time Neovim starts. `:Lazy` shows them; `:Lazy sync` updates
+them. Language servers are installed with `:Mason`.
+
+Vim and Neovim don't share settings, so either can be used.
+
 ### Local settings
 
 Settings for one machine go in files that aren't part of the repo. Templates
