@@ -36,6 +36,9 @@
   untracked = cyan
 
 [diff]
+  # better diffs when code moves or blocks repeat (braces, blank lines)
+  algorithm = histogram
+
   # highlight moved lines differently
   colorMoved = zebra
 
@@ -50,11 +53,24 @@
   # Include summaries of merged commits in newly created merge commit messages
   log = true
 
-  # use only fast forward merge. This means all merges need to be rebased
-  ff = only
+  # show 3-way merge view, without the lines both sides already agree on
+  conflictstyle = zdiff3
 
-  # show 3-way merge view
-  conflictstyle = diff3
+[pull]
+  # rebase local commits on top of the remote instead of creating a merge commit
+  rebase = true
+
+[fetch]
+  # remove remote-tracking branches that were deleted on the remote
+  prune = true
+
+[branch]
+  # list branches by most recent commit first
+  sort = -committerdate
+
+[rerere]
+  # remember how conflicts were resolved and reuse that next time
+  enabled = true
 
 [push]
   # assume --set-upstream when no tracking exists.
@@ -120,8 +136,8 @@
   ignore = update-index --assume-unchanged
   unignore = update-index --no-assume-unchanged
 
-  # Remove branches that have already been merged with master
-  # a.k.a. "delete merged" - same as bclean
+  # Remove branches that have already been merged into the current branch
+  # a.k.a. "delete merged" - like bclean
   # http://stackoverflow.com/questions/6127328/how-can-i-delete-all-git-branches-which-have-been-merged
   dm = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
 
@@ -149,9 +165,14 @@
   undo = reset HEAD~1 --mixed
   amend = commit -a --amend
   wipe = !git add -A && git commit -qm 'WIPE SAVEPOINT' && git reset HEAD~1 --hard
-  bclean = "!f() { git branch --merged ${1-master} | grep -v " ${1-master}$" | xargs -r git branch -d; }; f"
-  bdone = "!f() { git checkout ${1-master} && git up && git bclean ${1-master}; }; f"
-  migrate = "!f(){ CURRENT=$(git symbolic-ref --short HEAD); git checkout -b $1 && git branch --force $CURRENT ${3-'$CURRENT@{u}'} && git rebase --onto ${2-master} $CURRENT; }; f"
+
+  # print the repo's default branch: origin's HEAD, else main, else master
+  default-branch = "!f() { b=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null); b=${b#origin/}; if [ -z \"$b\" ]; then if git show-ref --quiet --verify refs/heads/main; then b=main; else b=master; fi; fi; echo \"$b\"; }; f"
+  # delete branches merged into the default branch (or the one given)
+  bclean = "!f() { b=${1-$(git default-branch)}; git branch --merged \"$b\" --format='%(refname:short)' | grep -vx \"$b\" | xargs -r git branch -d; }; f"
+  # switch to the default branch (or the one given), update it, and clean up
+  bdone = "!f() { b=${1-$(git default-branch)}; git checkout \"$b\" && git up && git bclean \"$b\"; }; f"
+  migrate = "!f(){ CURRENT=$(git symbolic-ref --short HEAD); git checkout -b $1 && git branch --force $CURRENT ${3-'$CURRENT@{u}'} && git rebase --onto ${2-$(git default-branch)} $CURRENT; }; f"
 
   # https://gist.github.com/gnarf/5406589
   # git pr 4 - creates local branch pr/4 from the github upstream(if it exists) or origin remote and checks it out
