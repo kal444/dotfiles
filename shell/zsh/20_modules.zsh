@@ -7,9 +7,6 @@ zmodload zsh/parameter
 #### standalone modules ####
 # tmux attach or create session
 autoload -U ta
-# Changing a tmux sessions's default path on the fly
-autoload -U cdm
-[[ -n $TMUX ]] && cdm
 
 #### additional modules/widgets ####
 # run command line as user root via sudo:

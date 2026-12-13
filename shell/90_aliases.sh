@@ -19,7 +19,6 @@ alias df='df -h'
 alias la='ls -A'
 alias ll='ls -l'
 alias lla='ll -A'
-alias dir='ll'
 alias tree='tree -h -Fx --dirsfirst'
 
 # allow sudo on aliases
@@ -67,21 +66,14 @@ alias map="xargs -n1"
 # (useful when executing time-consuming commands)
 alias bell="tput bel"
 
-alias home='cd $HOME'
 alias dls='cd $HOME/Downloads'
 alias doc='cd $HOME/Documents'
 alias path='echo $PATH | tr ":" "\n"'
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
 
-  # macOS has no `md5sum`, so use `md5` as a fallback
-  has_command md5sum || alias md5sum="md5"
-
-  # macOS has no `sha1sum`, so use `shasum` as a fallback
-  has_command sha1sum || alias sha1sum="shasum"
-
-  # Get macOS Software Updates, and update installed Ruby gems, Homebrew, npm, and their installed packages
-  alias macupdate='sudo softwareupdate -i -r -R; brew update && brew upgrade'
+  # install macOS updates, then everything upall covers (brew, uv tools, npm)
+  alias macupdate='sudo softwareupdate -i -r -R; upall'
 
 fi
 
