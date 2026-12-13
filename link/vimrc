@@ -128,7 +128,13 @@ endif
 
 "========== Editting
 set backspace=indent,eol,start " this is much smarter. back over autoindent,<EOL> and insert position
-set clipboard=unnamed " yank and paste with the system clipboard
+" yank and paste with the system clipboard: * on macOS and Windows; on Linux
+" (X11/Wayland builds, e.g. vim-gtk3) also + so Ctrl-C/Ctrl-V apps see it
+if has('unnamedplus')
+  set clipboard=unnamed,unnamedplus
+else
+  set clipboard=unnamed
+endif
 
 if !has('nvim')
   " this makes nvim hang on startup

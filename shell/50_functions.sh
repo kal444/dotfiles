@@ -176,9 +176,17 @@ function calc() {
 }
 
 # quick function to show temperature in F & C
+# needs GNU units: Homebrew calls it gunits, Linux calls it units. macOS's
+# own units is BSD units, which has no temperature functions.
 function temp() {
-  printf '%s°C\n' "$(gunits "tempF($@)" 'tempC' | xargs)"
-  printf '%s°F\n' "$(gunits "tempC($@)" 'tempF' | xargs)"
+  local units=gunits
+  has_command gunits || units=units
+  if ! "$units" --version 2>/dev/null | grep -q GNU; then
+    echo "temp: needs GNU units (brew install gnu-units, or apt install units)" >&2
+    return 1
+  fi
+  printf '%s°C\n' "$("$units" "tempF($@)" 'tempC' | xargs)"
+  printf '%s°F\n' "$("$units" "tempC($@)" 'tempF' | xargs)"
 }
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
