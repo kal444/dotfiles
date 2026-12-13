@@ -5,9 +5,6 @@ zmodload zsh/complist
 zmodload zsh/parameter
 
 #### standalone modules ####
-# generic accept-line wrapper
-autoload -U accept-line && accept-line
-zstyle ':acceptline:*' rehash true
 # tmux attach or create session
 autoload -U ta
 # Changing a tmux sessions's default path on the fly

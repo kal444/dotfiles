@@ -15,6 +15,7 @@ setopt numeric_glob_sort # sort filenames numerically where it makes sense
 setopt no_clobber # don't overwrite file automatically
 setopt append_create # but allow append to create the file
 setopt correct # correct commands
+CORRECT_IGNORE='_*' # but never to a completion function, e.g. cvs to _cvs
 setopt no_correct_all # don't offer to correct arguments (filenames, branch names)
 setopt no_ignore_eof # allow me to end shell with ^D
 setopt print_exit_value # print non-zero exit values
