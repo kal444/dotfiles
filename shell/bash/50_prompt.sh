@@ -11,7 +11,7 @@ function __set_prompt_command() {
 
   local userhost="${yellow}\u${red}@${yellow}\h"
   local workdir="${cyan}\w"
-  local gitstat='$(__git_ps1 " (%s)")'
+  local gitstat='${__ps1_git}'
   local time="${cyan}\t"
   local status='(${__ps1_status})'
 
@@ -24,10 +24,17 @@ function __set_prompt_command() {
 __set_prompt_command
 unset -f __set_prompt_command
 
-# Save the last exit code for the prompt, as zsh's %? shows it. It has to be
-# the first thing PROMPT_COMMAND runs, and PS1 can't use $? directly because
-# $(__git_ps1) resets it first.
+# Save the last exit code and the git status for the prompt. Saving $? has to
+# be the first thing PROMPT_COMMAND runs. The git status is set here rather
+# than with $(__git_ps1) inside PS1, because Git Bash's bash fails to parse a
+# $(...) in PS1 that a newline follows.
 case "$PROMPT_COMMAND" in
   __ps1_status=*) ;;
-  *) PROMPT_COMMAND="__ps1_status=\$?${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;;
+  *) PROMPT_COMMAND="__ps1_status=\$?; __ps1_set_git${PROMPT_COMMAND:+; $PROMPT_COMMAND}" ;;
 esac
+function __ps1_set_git() {
+  __ps1_git=
+  if [[ "$DISABLE_GIT_PROMPT" != "1" ]] && declare -F __git_ps1 >/dev/null; then
+    __ps1_git=$(__git_ps1 " (%s)")
+  fi
+}

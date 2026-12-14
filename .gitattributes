@@ -1,0 +1,6 @@
+# Check text files out with LF everywhere, whatever core.autocrlf says: bash,
+# zsh and vim fail on CRLF scripts, which Git for Windows checks out by default.
+* text=auto eol=lf
+# cmd.exe needs CRLF to run batch files reliably (labels and goto break on LF)
+*.cmd text eol=crlf
+*.bat text eol=crlf
