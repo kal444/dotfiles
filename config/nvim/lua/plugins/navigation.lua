@@ -60,6 +60,7 @@ return {
   { 'christoomey/vim-tmux-navigator', lazy = false }, -- Ctrl-H/J/K/L across vim and tmux panes
   {
     'preservim/vimux',
+    cond = vim.fn.executable('tmux') == 1, -- Git Bash has no tmux
     cmd = { 'VimuxRunCommand', 'VimuxPromptCommand' },
     keys = {
       { '<leader>vi', '<Cmd>VimuxInspectRunner<CR>', desc = 'vimux: inspect runner' },

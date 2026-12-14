@@ -39,4 +39,6 @@ Plug 'tpope/vim-unimpaired' " mappings that works with paired (typically prev/ne
 
 " tmux related
 Plug 'christoomey/vim-tmux-navigator' " unify vim and tmux splits navigation
-Plug 'preservim/vimux' " quick way to run commands via tmux from vim
+" quick way to run commands via tmux from vim; only loaded where tmux is
+" installed (Git Bash has none), since it complains at startup otherwise
+Plug 'preservim/vimux', executable('tmux') ? {} : { 'on': [] }
